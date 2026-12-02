@@ -94,6 +94,146 @@ body.theme-synthwave {
   --border-accent: #d902ee;
 }
 
+/* Theme Variation: Boston — brick, harbor green, cream, and gold */
+body.theme-boston {
+  --bg-void: #efe8d8;
+  --bg-dark: #e3dac5;
+  --bg-panel: rgba(250, 247, 238, 0.96);
+  --bg-panel-solid: #faf7ee;
+  --bg-card: rgba(255, 253, 247, 0.92);
+  --bg-card-hover: #fffdf7;
+  --neon-cyan: #245b4a;
+  --neon-cyan-glow: rgba(36, 91, 74, 0.22);
+  --neon-cyan-dim: rgba(36, 91, 74, 0.10);
+  --neon-magenta: #a33a2b;
+  --neon-magenta-glow: rgba(163, 58, 43, 0.20);
+  --neon-magenta-dim: rgba(163, 58, 43, 0.10);
+  --cyber-yellow: #b18a3d;
+  --cyber-yellow-glow: rgba(177, 138, 61, 0.20);
+  --cyber-yellow-dim: rgba(177, 138, 61, 0.10);
+  --matrix-green: #245b4a;
+  --text-main: #26352f;
+  --text-bright: #17251f;
+  --text-muted: #667268;
+  --text-dim: #8e958f;
+  --border-color: rgba(36, 91, 74, 0.30);
+  --border-accent: #245b4a;
+  --font-mono: 'Courier New', ui-monospace, monospace;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: 'Trebuchet MS', system-ui, sans-serif;
+  --chamfer-sm: none;
+  --chamfer-md: none;
+  --chamfer-lg: none;
+  --chamfer-btn: none;
+  --chamfer-tab: none;
+  background-color: #efe8d8;
+  background-image:
+    linear-gradient(rgba(36, 91, 74, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 58, 43, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px;
+}
+
+body.theme-boston .scanline-overlay,
+body.theme-boston #matrix-canvas,
+body.theme-boston .glitch::before,
+body.theme-boston .glitch::after {
+  display: none !important;
+}
+
+body.theme-boston .hud-telemetry-bar {
+  background: #245b4a;
+  color: #ffffff;
+  border-bottom: 3px solid #b18a3d;
+}
+
+body.theme-boston .hud-telemetry-bar .telemetry-node,
+body.theme-boston #telemetry-clock {
+  color: #ffffff;
+}
+
+body.theme-boston .hud-telemetry-bar .telemetry-val {
+  color: #ffd88a;
+  font-weight: 800;
+}
+
+body.theme-boston .hud-telemetry-bar .telemetry-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #e0c27a;
+  color: #ffffff;
+}
+
+body.theme-boston .hud-telemetry-bar .telemetry-btn:hover,
+body.theme-boston .hud-telemetry-bar .telemetry-btn.active {
+  background: #d4b36a;
+  border-color: #f7dfa4;
+  color: #17251f;
+  box-shadow: none;
+}
+
+body.theme-boston .hud-badge {
+  background: #245b4a;
+  border-color: #245b4a;
+}
+
+body.theme-boston .hud-badge .badge-label {
+  color: #f4ead3;
+}
+
+body.theme-boston .hud-badge .badge-val {
+  color: #ffd88a;
+}
+
+body.theme-boston .cyber-title,
+body.theme-boston .cyber-title .accent-cyan,
+body.theme-boston .cyber-title .accent-pink {
+  color: #245b4a;
+  text-shadow: none;
+}
+
+body.theme-boston .hud-header::before {
+  content: "BOSTON // SPRING 2026";
+  color: #667268;
+}
+
+body.theme-boston .nav-tab.active,
+body.theme-boston .nav-tab:hover {
+  background: #245b4a;
+  color: #fffdf7;
+  box-shadow: none;
+}
+
+body.theme-boston .nav-tab.active::after {
+  background: #b18a3d;
+  box-shadow: none;
+}
+
+body.theme-boston .week-card::before,
+body.theme-boston .status-dot {
+  clip-path: none;
+  box-shadow: none;
+}
+
+body.theme-boston .markdown-body h1,
+body.theme-boston .markdown-body h2,
+body.theme-boston .markdown-body h3 {
+  text-shadow: none;
+}
+
+body.theme-boston .markdown-body h2::before {
+  content: '•';
+  color: #b18a3d;
+}
+
+body.theme-boston .markdown-body blockquote {
+  background: rgba(177, 138, 61, 0.08);
+  color: #26352f;
+  clip-path: none;
+}
+
+body.theme-boston .markdown-body blockquote::before {
+  content: 'BOSTON NOTE';
+}
+
 /* Base Styles */
 * {
   box-sizing: border-box;

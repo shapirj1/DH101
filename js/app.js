@@ -8,14 +8,16 @@
   'use strict';
 
   // Available Color Themes
-  const THEMES = ['cyberpunk', 'matrix', 'amber', 'crimson', 'synthwave'];
+  const THEMES = ['boston', 'cyberpunk', 'matrix', 'amber', 'crimson', 'synthwave'];
 
   // State Management
   const state = {
     currentRoute: 'home',
     sfxEnabled: localStorage.getItem('dh_sfx') === 'true',
-    scanlinesEnabled: localStorage.getItem('dh_scanlines') !== 'false',
-    currentTheme: localStorage.getItem('dh_theme') || 'cyberpunk',
+    scanlinesEnabled: localStorage.getItem('dh_scanlines') !== null
+      ? localStorage.getItem('dh_scanlines') !== 'false'
+      : false,
+    currentTheme: 'boston',
     audioCtx: null,
     terminalHistory: [],
     historyIdx: 0,
@@ -787,7 +789,7 @@
           - <span style="color:var(--cyber-yellow)">quote</span> : Transmit a critical reflection quote on AI & making<br>
           - <span style="color:var(--cyber-yellow)">stats</span> : Semester module completion statistics<br>
           - <span style="color:var(--cyber-yellow)">matrix</span> : Toggle cyberspace digital rain<br>
-          - <span style="color:var(--cyber-yellow)">theme &lt;cyberpunk|matrix|amber|crimson|synthwave&gt;</span> : Change color scheme<br>
+          - <span style="color:var(--cyber-yellow)">theme &lt;boston|cyberpunk|matrix|amber|crimson|synthwave&gt;</span> : Change color scheme<br>
           - <span style="color:var(--cyber-yellow)">audio &lt;on|off&gt;</span> : Toggle audio synthesis<br>
           - <span style="color:var(--cyber-yellow)">scanlines &lt;on|off&gt;</span> : Toggle CRT scanline overlay<br>
           - <span style="color:var(--cyber-yellow)">clear</span> : Wipe terminal buffer
@@ -846,7 +848,7 @@
           setTheme(arg);
           response.innerHTML = `<span class="term-success">Theme altered to ${arg.toUpperCase()}.</span>`;
         } else {
-          response.innerHTML = `<span class="term-warn">Available themes: cyberpunk, matrix, amber, crimson, synthwave</span>`;
+          response.innerHTML = `<span class="term-warn">Available themes: boston, cyberpunk, matrix, amber, crimson, synthwave</span>`;
         }
         break;
 
@@ -1023,7 +1025,7 @@
   // THEME SWITCHER
   // =========================================================================
   function setTheme(name) {
-    document.body.classList.remove('theme-matrix', 'theme-amber', 'theme-crimson', 'theme-synthwave');
+    document.body.classList.remove('theme-boston', 'theme-matrix', 'theme-amber', 'theme-crimson', 'theme-synthwave');
     if (name !== 'cyberpunk') {
       document.body.classList.add(`theme-${name}`);
     }
@@ -1058,7 +1060,7 @@
     }
     const btn = document.getElementById('btn-toggle-scanlines');
     if (btn) {
-      btn.textContent = enabled ? 'CRT: ON' : 'CRT: OFF';
+      btn.textContent = enabled ? 'FX: ON' : 'FX: OFF';
       btn.classList.toggle('active', enabled);
     }
   }
@@ -1104,57 +1106,47 @@
       });
     }
 
-    // Telemetry Scanlines button
+    // Scanline toggle button
     const scanlinesBtn = document.getElementById('btn-toggle-scanlines');
     if (scanlinesBtn) {
       scanlinesBtn.addEventListener('click', () => {
         setScanlines(!state.scanlinesEnabled);
-        playCyberBlip(950, 0.04);
-        showCyberToast(state.scanlinesEnabled ? 'CRT SCANLINES ENABLED' : 'CRT SCANLINES DISABLED', '📺');
+        playCyberBlip(850, 0.04);
+        showCyberToast(state.scanlinesEnabled ? 'VISUAL FX ENABLED' : 'VISUAL FX DISABLED', state.scanlinesEnabled ? '✨' : '◼');
       });
     }
 
-    // Global Search & Filter
+    // Global search
     const searchInput = document.getElementById('hud-global-search');
-    const clearSearchBtn = document.getElementById('btn-clear-search');
-
+    const clearSearch = document.getElementById('btn-clear-search');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value.trim();
-        if (clearSearchBtn) {
-          clearSearchBtn.style.display = state.searchQuery ? 'inline-block' : 'none';
-        }
-        // Re-render active view if on home or makes
-        if (state.currentRoute === 'home') {
-          renderHomeView();
-        } else if (state.currentRoute === 'makes') {
-          renderMakesView();
-        }
-      });
-    }
-
-    if (clearSearchBtn && searchInput) {
-      clearSearchBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        state.searchQuery = '';
-        clearSearchBtn.style.display = 'none';
+        state.searchQuery = e.target.value;
+        clearSearch.style.display = state.searchQuery ? 'inline-flex' : 'none';
         if (state.currentRoute === 'home') renderHomeView();
+        else if (state.currentRoute === 'reflections') renderReflectionsView();
         else if (state.currentRoute === 'makes') renderMakesView();
-        playCyberBlip(800, 0.03);
+      });
+    }
+    if (clearSearch) {
+      clearSearch.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearch.style.display = 'none';
+        router();
       });
     }
 
-    // Router Listeners
-    window.addEventListener('hashchange', router);
-    router();
-
-    // Global keyboard shortcut: '~' or '`' to open terminal
-    window.addEventListener('keydown', (e) => {
-      if (e.key === '`' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+    // Global keyboard shortcut
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '`' || e.key === '~') {
         e.preventDefault();
-        window.location.hash = '#/terminal';
+        location.hash = '#/terminal';
       }
     });
+
+    window.addEventListener('hashchange', router);
+    router();
   });
 
 })();
