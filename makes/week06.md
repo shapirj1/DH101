@@ -4,13 +4,15 @@
 
 I used Voyant Tools to "distant read" Edgar Allan Poe's "The Raven."
 
-**Word cloud**
+***Word cloud**
 
-![Voyant word cloud of The Raven, with "nevermore," "door," "chamber," "raven," and "bird" as the largest words](makes/week06-wordcloud.png)
+<iframe src="https://voyant-tools.org/tool/Cirrus/?corpus=3d959e233689d3706260df5d8bd3d18f" width="100%" height="450" frameborder="0"></iframe>
 
 **Word trends across the poem**
 
-![Voyant trends chart showing how often "raven," "nevermore," "door," "chamber," and "bird" appear across ten sections of The Raven](makes/week06-trends.png)
+<iframe src="https://voyant-tools.org/tool/Trends/?corpus=3d959e233689d3706260df5d8bd3d18f&query=raven&query=nevermore&query=door&query=chamber&query=bird" width="100%" height="450" frameborder="0"></iframe>
+
+[Explore the full Voyant analysis](https://voyant-tools.org/?corpus=3d959e233689d3706260df5d8bd3d18f)
 
 Chat GPT:
 
