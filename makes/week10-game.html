@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Commentary Generator — DH101 Week 9</title>
+<style>
+  :root {
+    --green: #2f5a48;
+    --green-dark: #22443a;
+    --gold: #b08a3e;
+    --cream: #f8f5ec;
+    --paper: #fffdf7;
+    --ink: #1f2a24;
+    --muted: #6b6a5e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 1.25rem;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .label {
+    font-family: "Courier New", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 0.3rem;
+  }
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+    color: var(--green-dark);
+  }
+  .booth {
+    background: var(--paper);
+    border: 1px solid #d8d2bf;
+    border-left: 5px solid var(--green);
+    padding: 1.4rem 1.5rem;
+    min-height: 7.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  #output {
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.45;
+  }
+  #output.flash { animation: fade 0.35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .controls { display: flex; gap: 0.75rem; margin: 1rem 0 1.25rem; flex-wrap: wrap; }
+  button {
+    font-family: "Courier New", monospace;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.4rem;
+    border: 2px solid var(--green);
+    background: var(--green);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { background: var(--green-dark); border-color: var(--green-dark); }
+  button.secondary { background: transparent; color: var(--green); }
+  button.secondary:hover { background: var(--green); color: #fff; }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .history-title { margin-top: 0.5rem; }
+  #history { list-style: none; padding: 0; margin: 0; }
+  #history li {
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed #d8d2bf;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  details { margin-top: 1.5rem; }
+  summary {
+    cursor: pointer;
+    font-family: "Courier New", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  pre {
+    background: #1f2a24;
+    color: #f3ecd6;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="label">Tracery Generator · Live from the booth</p>
+    <h1>Sports Commentary Generator</h1>
+
+    <div class="booth" aria-live="polite">
+      <p id="output">Press Generate to hear from the booth.</p>
+    </div>
+
+    <div class="controls">
+      <button id="generate" type="button">Generate</button>
+      <button id="clear" class="secondary" type="button">Clear history</button>
+    </div>
+
+    <p class="label history-title">Previous calls</p>
+    <ul id="history"></ul>
+
+    <details>
+      <summary>View the Tracery grammar</summary>
+      <pre id="grammar-view"></pre>
+    </details>
+  </div>
+
+<script>
+  // Tracery grammar
+  const grammar = {
+    "origin": [
+      "#opening# #athlete# #play#, and #reaction#!",
+      "#opening# #team# #play#, #consequence#!",
+      "#reaction# as #athlete# #play#! #comparison#.",
+      "#opening# #play#, and #crowd# #reaction#!",
+      "Unbelievable! #athlete# #play#, #consequence#!",
+      "#sportphrase# #athlete# #play#! #comparison#."
+    ],
+    "opening": [
+      "What a moment",
+      "You will not believe this",
+      "The crowd is on its feet",
+      "This is absolutely incredible",
+      "Against all odds"
+    ],
+    "athlete": [
+      "the quarterback",
+      "the rookie",
+      "the star striker",
+      "the shortstop",
+      "the underdog"
+    ],
+    "team": [
+      "the home team",
+      "the defending champions",
+      "the biggest underdogs",
+      "the visiting team"
+    ],
+    "play": [
+      "launches an unbelievable pass",
+      "hits a towering home run",
+      "makes a last-second tackle",
+      "steals the ball",
+      "misses the easiest shot of the season",
+      "pulls off the play of the century"
+    ],
+    "reaction": [
+      "the stadium has completely lost its mind",
+      "the fans are questioning everything they know",
+      "the commentators have run out of words"
+    ],
+    "consequence": [
+      "every fan just forgot how to breathe",
+      "history has officially been rewritten",
+      "the record books will never be the same"
+    ],
+    "comparison": [
+      "That play belongs in a museum",
+      "Somewhere, a spreadsheet is crying",
+      "Even the replay can't believe it"
+    ],
+    "crowd": [
+      "the whole city",
+      "everyone in the upper deck",
+      "the fans at home"
+    ],
+    "sportphrase": [
+      "Ladies and gentlemen,",
+      "Hold on to your seats,",
+      "Are you kidding me?"
+    ]
+  };
+
+  // A small Tracery-style expander: replaces #symbol# with a random rule,
+  // and supports the .capitalize modifier (e.g. #reaction.capitalize#).
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function expand(text, depth = 0) {
+    if (depth > 20) return text;
+    return text.replace(/#([a-zA-Z0-9_]+)((?:\.[a-zA-Z]+)*)#/g, (match, symbol, mods) => {
+      const rules = grammar[symbol];
+      if (!rules) return match;
+      let result = expand(pick(rules), depth + 1);
+      if (mods.includes('.capitalize')) result = result.charAt(0).toUpperCase() + result.slice(1);
+      return result;
+    });
+  }
+  function sentence() {
+    const s = expand('#origin#');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  const output = document.getElementById('output');
+  const history = document.getElementById('history');
+  let last = null;
+
+  function generate() {
+    if (last) {
+      const li = document.createElement('li');
+      li.textContent = last;
+      history.prepend(li);
+      while (history.children.length > 5) history.lastChild.remove();
+    }
+    last = sentence();
+    output.textContent = last;
+    output.classList.remove('flash');
+    void output.offsetWidth;
+    output.classList.add('flash');
+  }
+
+  document.getElementById('generate').addEventListener('click', generate);
+  document.getElementById('clear').addEventListener('click', () => { history.innerHTML = ''; });
+  document.getElementById('grammar-view').textContent = JSON.stringify(grammar, null, 2);
+  generate();
+</script>
+</body>
+</html>
