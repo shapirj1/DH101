@@ -2,8 +2,6 @@
 
 ## The Artifact
 
-## The Artifact
-
 **The "Cloud" Is Thirsty:** an interactive data piece on the water AI data centers use, counted in Olympic swimming pools, from Microsoft in West Des Moines, Iowa, to Google in The Dalles, Oregon, to every data center in the US. A slider turns your own daily AI prompts into liters of water per year.
 
 <iframe title="Interactive chart: AI data center water use shown as Olympic swimming pools, with a calculator for your own prompts" src="makes/week12-water.html" width="100%" height="1150" frameborder="0"></iframe>
