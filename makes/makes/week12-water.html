@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Cloud Is Thirsty: AI’s Water Cost</title>
+<style>
+:root{--bg:#f4f8fb;--fg:#0f1d27;--mute:#4b5d6b;--card:#fff;--line:#d3dde5;--a:#1f78b4;--b:#d9591f;--c:#0b8a6a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141b;--fg:#e8f0f5;--mute:#9bb0bf;--card:#141f28;--line:#2a3a46;--a:#5ab0e6;--b:#f0935a;--c:#4cc9a3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b141b;--fg:#e8f0f5;--mute:#9bb0bf;--card:#141f28;--line:#2a3a46;--a:#5ab0e6;--b:#f0935a;--c:#4cc9a3;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 18px 60px}
+h1{font:700 clamp(1.8rem,5vw,2.8rem)/1.1 Georgia,serif;margin:.2em 0}
+h2{font-size:1.15rem;margin:0 0 6px}
+.lead{color:var(--mute);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.num{font:700 clamp(2.4rem,9vw,4rem)/1 Georgia,serif;color:var(--col,var(--a))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px;margin:14px 0}
+.pool{aspect-ratio:1.6;border-radius:3px;background:var(--col,var(--a));position:relative;overflow:hidden;opacity:0;transform:scale(.5);animation:pop .35s ease forwards;cursor:help}
+.pool::after{content:"";position:absolute;left:0;right:0;top:35%;height:2px;background:rgba(255,255,255,.55)}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pool{animation:none;opacity:1;transform:none}}
+.mute{color:var(--mute);font-size:14px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+input[type=range]{width:100%;accent-color:var(--a)}
+.stat{flex:1 1 150px;background:var(--bg);border-radius:10px;padding:12px}
+.stat b{display:block;font:700 1.8rem Georgia,serif;color:var(--a)}
+.tank{height:26px;border-radius:13px;background:var(--line);overflow:hidden;margin-top:8px}
+.tank i{display:block;height:100%;width:0;background:var(--a);transition:width .4s}
+</style>
+</head>
+<body>
+<main>
+<h1>The “Cloud” Is Thirsty</h1>
+<p class="lead">AI runs in physical buildings cooled with real water from real towns. Every rectangle below is one Olympic swimming pool, about 660,000 gallons. Pick a place and watch the pools fill.</p>
+
+<div class="tabs" role="group" aria-label="Choose a place">
+<button data-k="iowa" aria-pressed="true">West Des Moines, Iowa</button>
+<button data-k="dalles" aria-pressed="false">The Dalles, Oregon</button>
+<button data-k="us" aria-pressed="false">All US data centers</button>
+</div>
+
+<section class="card" aria-live="polite">
+<div class="mute" id="who"></div>
+<div class="num" id="n"></div>
+<div id="gal"></div>
+<div class="grid" id="grid" role="img" aria-label="Grid of pool rectangles showing the water used"></div>
+<div id="eq"></div>
+<p class="mute" id="unit"></p>
+</section>
+
+<section class="card">
+<h2>Your chats, in water</h2>
+<p class="mute">UC Riverside researchers estimated an earlier GPT model uses about 500 ml of water per 10–50 responses. This uses the middle, about 17 ml per response. Newer models may differ, so treat it as a rough estimate.</p>
+<label for="s">AI prompts per day: <strong id="sv">20</strong></label>
+<input id="s" type="range" min="0" max="200" step="5" value="20">
+<div class="row" style="margin-top:12px">
+<div class="stat"><b id="r1"></b>liters per year</div>
+<div class="stat"><b id="r2"></b>500 ml bottles per year</div>
+<div class="stat"><b id="r3"></b>people like you to fill one Olympic pool</div>
+</div>
+<div class="tank" aria-hidden="true"><i id="t"></i></div>
+<p class="mute" id="tl"></p>
+</section>
+
+<section class="card">
+<h2>Sources</h2>
+<p class="mute">Associated Press (2023), reporting on Microsoft in West Des Moines. The Oregonian, reporting on Google in The Dalles. Shehabi et al., 2024 United States Data Center Energy Usage Report, Lawrence Berkeley National Laboratory. Li, Yang, Islam and Ren, “Making AI Less Thirsty,” UC Riverside. Kate Crawford, <em>Atlas of AI</em>. Figures are reported estimates; withdrawal versus consumption, indirect power-plant water, and company reporting limits make them uncertain.</p>
+</section>
+</main>
+<script>
+var POOL=660000;
+var D={
+iowa:{who:"Microsoft data centers, July 2022, the month before GPT-4 finished training",g:11500000,u:1,col:"var(--a)",eq:"About 6% of the whole district’s water, used in a single month."},
+dalles:{who:"Google data centers in 2021, as reported by The Oregonian",g:355000000,u:1,col:"var(--b)",eq:"A quarter or more of a small city’s entire water supply, in one year."},
+us:{who:"All US data centers, direct water use in 2023 (Lawrence Berkeley National Lab)",g:17000000000,u:50,col:"var(--c)",eq:"Roughly 26,000 Olympic pools, drunk by buildings most people never see."}
+};
+function show(k){
+var d=D[k],pools=Math.round(d.g/POOL),cells=Math.round(pools/d.u);
+document.getElementById("who").textContent=d.who;
+document.getElementById("n").textContent=pools.toLocaleString()+" pools";
+document.getElementById("gal").textContent=d.g>=1e9?(d.g/1e9).toLocaleString()+" billion gallons":(d.g/1e6).toLocaleString()+" million gallons";
+document.getElementById("eq").textContent=d.eq;
+document.getElementById("unit").textContent=d.u===1?"Each rectangle = 1 pool. Hover one to count.":"Each rectangle = 50 pools.";
+var g=document.getElementById("grid");g.style.setProperty("--col",d.col);
+document.querySelector(".num").style.setProperty("--col",d.col);
+var h="";for(var i=0;i<cells;i++){h+='<i class="pool" title="'+(d.u===1?"Pool "+(i+1):"Pools "+(i*d.u+1)+"–"+((i+1)*d.u))+'" style="animation-delay:'+Math.min(i*6,1800)+'ms"></i>';}
+g.innerHTML=h;
+document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k)});
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){show(b.dataset.k)}});
+function calc(){
+var p=+document.getElementById("s").value,L=p*365*0.0167;
+document.getElementById("sv").textContent=p;
+document.getElementById("r1").textContent=Math.round(L).toLocaleString();
+document.getElementById("r2").textContent=Math.round(L/0.5).toLocaleString();
+document.getElementById("r3").textContent=L>0?Math.round(2500000/L).toLocaleString():"–";
+var pct=Math.min(100,L/2500000*100*400);
+document.getElementById("t").style.width=pct+"%";
+document.getElementById("tl").textContent="Bar: your year of prompts compared with one pool, magnified 400 times so you can see it. That tiny sliver is why the big numbers come from scale.";
+}
+document.getElementById("s").oninput=calc;
+show("iowa");calc();
+</script>
+</body>
+</html>
