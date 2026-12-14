@@ -10,6 +10,7 @@
 
 ## Process Notes
 
+I researched water use figures from four sources: the Associated Press on Microsoft's data centers in West Des Moines, The Oregonian on Google in The Dalles, a Lawrence Berkeley National Laboratory report on all US data centers, and a UC Riverside study on how much water AI responses use. I gave these figures to ChatGPT, which built the interactive page. I chose Olympic swimming pools as the unit because huge numbers like 17 billion gallons are hard to picture, and I added the prompt slider so visitors could connect the big numbers to their own AI use.
 
 ## Reflection
 
@@ -22,3 +23,7 @@ The environmental cost that concerned me most was obviously the volume of water.
 
 ## Attribution & AI Use
 
+- Tools used: ChatGPT (built the interactive HTML page)
+- AI prompts (summary): Asked ChatGPT to turn my water-use figures into an interactive page showing each location in Olympic swimming pools, with a slider for daily AI prompts.
+- What AI generated: The HTML, CSS, and JavaScript code for the page and its layout.
+- What you changed or decided: I found and chose the sources and figures, picked the three locations, chose the swimming-pool comparison and the prompt slider, and decided how the page should explain uncertainty in the numbers.

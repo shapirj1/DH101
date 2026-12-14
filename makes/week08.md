@@ -8,6 +8,7 @@
 
 ## Process Notes
 
+I started by deciding which stages of the AI supply chain to include. I used ChatGPT to help research which companies and groups belong in each stage and how they connect, then checked the connections and built the map myself in Kumu. I chose to organize it from raw materials on the left to AI developers on the right so viewers could follow the chain in order, and I added workers and affected communities as their own cluster so they would not disappear behind the companies.
 
 ## Reflection
 
@@ -20,7 +21,8 @@ Artist Statement:
 My network explores the idea that AI is not just a software that was created by a couple different companies. It is a global network built through resources, manufacturing, infrastructure, investment, and human labor. The visualization is organized from raw materials on the left to hardware, cloud infrastructure, and AI developers on the all the way right. Workers and affected communities are also included. This structure provides how different parts of the AI chain depend on one another. The network reveals that power comes from controlling essential resources and infrastructure. Companies involved in semiconductor manufacturing and cloud computing can strategically position themselves because other products and services rely on them. However, central doesn't always equal power, the map reflects chosen connections and a different creator could produce a different result. The most visible nodes in the network are large technology companies, hardware manufacturers, and cloud platforms. They have the most recognizable names and clearest business relationships. On the other hand, data annotators, content moderators, and local communities are much less visible. These groups contribute labor or feel the effects of development, but their experiences are much harder to represent. A different network structure could tell a different story. A map centered around workers or water consumption is different than one centered on companies and infrastructure. The visualization would shift toward human cost and environmental consequences. My network is not a neutral or complete picture, it’s an interpretation of AI's infrastructure and power. Its limitations matter because what is not represented can be just as revealing as what is actually visible.
 
 ## Attribution & AI Use
-- Tools used:
-- AI prompts (summary):
-- What AI generated:
-- What you changed or decided:
+
+- Tools used: Kumu (network map), ChatGPT (research help)
+- AI prompts (summary): Asked which companies, suppliers, and groups are involved at each stage of the AI supply chain and how they connect.
+- What AI generated: Suggestions for companies, organizations, and relationships to include in each stage.
+- What you changed or decided: I chose the five clusters, which nodes and connections to keep, the left-to-right layout, and to include workers and communities. I built every element and connection in Kumu myself.
