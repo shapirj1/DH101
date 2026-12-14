@@ -8,7 +8,7 @@ This page lists every AI tool I used in this portfolio, shows concrete examples 
 
 | Tool | Where I used it | What it did |
 |---|---|---|
-| ChatGPT / DALL·E | Weeks 3, 4, 6, 10, 11 | Stylized my selfie, drew my comic panels, wrote a literary analysis of "The Raven," checked Twine syntax, helped lay out my infographic |
+| ChatGPT / DALL·E | Weeks 3, 4, 6, 8, 10, 11, 12 | Stylized my selfie, drew my comic panels, wrote a literary analysis of "The Raven," helped research my supply-chain network, checked Twine syntax, helped lay out my infographic, built my water-use page |
 | Claude | Weeks 9 and 13, website | Built the embeddable page for my Tracery generator, designed the newspaper layout for my article, helped me fix and document the site |
 | Antigravity (Gemini) | Website | Generated the original cyberpunk site template and later switched it to the Boston theme |
 | No AI | Weeks 1, 5, 7 | My Week 5 GIF is real game footage clipped in GIPHY, on purpose |
