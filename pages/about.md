@@ -3,7 +3,6 @@
 **Operator:** Jack Shapiro  
 **Institution:** Denison University  
 **Course:** DH 101 – Critical Making in the Age of AI (Fall 2026)  
-**Cyberdeck Role:** Critical Maker & Digital Humanities Investigator  
 
 ---
 
