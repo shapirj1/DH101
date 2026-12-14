@@ -2,3 +2,5 @@
 # Week 13 Reflection
 
 Reflect 13: Do we imagine AI futures as utopian, dystopian, or something in between? What do those visions reveal about us?
+
+I imagine the future of AI as somewhere between a utopia and a dystopia. I think AI could make life easier by helping people learn, work, solve problems, and access information faster. But people could become too dependent on it and lose creativity, independence, and critical thinking. I don't think AI itself will determine whether the future is positive or negative. It depends more on how humans choose to develop, regulate, and use it. These visions reveal a lot about the state of our society today. People are excited about convenience, but are also concerned about losing control and becoming overly dependent on machines. I think our expectations for AI reflect our current struggles to balance technological advancement with core human values. Personally, I don't want a future where AI replaces human relationships, emotions, or creativity. I want to see AI become a tool that supports people without taking away what makes us human. 
