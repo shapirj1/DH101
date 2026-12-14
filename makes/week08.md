@@ -2,7 +2,7 @@
 
 ## The Artifact
 
-<iframe src="https://embed.kumu.io/fdd0a6ceea0b4f9a9e0662c5a004288d?scroll=1" width="100%" height="600" frameborder="0"></iframe>
+<iframe title="Interactive Kumu network map of the AI supply chain" src="https://embed.kumu.io/fdd0a6ceea0b4f9a9e0662c5a004288d?scroll=1" width="100%" height="600" frameborder="0"></iframe>
 
 [Open the map full screen](https://embed.kumu.io/fdd0a6ceea0b4f9a9e0662c5a004288d)
 

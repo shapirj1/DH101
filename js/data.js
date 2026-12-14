@@ -59,14 +59,6 @@ window.DH_DATA = {
       fallback: `# Sustainability & Ethics\n\n### The Materiality of the Cloud\nComputing is not ephemeral. High-parameter model training and inference consume significant freshwater for data center cooling and high electrical wattage.\n\n### Ethical Commitments\n- Minimalist compute footprints where possible\n- Questioning extractivist supply chains behind GPU hardware\n- Documenting environmental trade-offs in weekly reflections`
     },
     {
-      id: "markdown-guide",
-      title: "Markdown Guide",
-      file: "pages/markdown-guide.md",
-      icon: "📝",
-      subtitle: "Syntax Architecture & Documentation Protocols",
-      fallback: `# Markdown Guide\n\nQuick reference for writing course pages, constructs, and weekly reflections.\n\n### Headings\n\`\`\`markdown\n# Title (H1)\n## Section (H2)\n### Subsection (H3)\n\`\`\`\n\n### Emphasis\n- *Italic* or _Italic_\n- **Bold** or __Bold__\n- \`Inline Code\`\n\n### Blockquotes & Notes\n\`\`\`markdown\n> Critical reflection or citation goes here.\n\`\`\``
-    },
-    {
       id: "ai-log",
       title: "AI Use Log",
       file: "ai-log/log.md",
