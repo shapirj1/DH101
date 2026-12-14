@@ -298,7 +298,7 @@
       <!-- SEMESTER PROGRESS MATRIX -->
       <section class="cyber-card">
         <div class="card-header-bar">
-          <span class="card-tag">COURSE MATRIX // MODULES 01 TO 13</span>
+          <span class="card-tag">COURSE MATRIX // MODULES 01 TO 14</span>
           <span class="card-meta">INDEXED: ${filteredReflections.length} OF ${data.reflections.length}</span>
         </div>
 
@@ -356,7 +356,7 @@
           </div>
           <div class="hud-badge">
             <span class="badge-label">TOTAL MODULES</span>
-            <span class="badge-val">13 WEEKS</span>
+            <span class="badge-val">14 WEEKS</span>
           </div>
         </div>
       </div>
@@ -798,7 +798,7 @@
       case 'dir':
         response.innerHTML = `
           <span style="color:var(--neon-cyan)">[DIRECTORIES & DATANODES]</span><br>
-          drwxr-xr-x  reflections/ (13 weekly modules: week01.md - week13.md)<br>
+          drwxr-xr-x  reflections/ (14 weekly modules: week01.md - week14.md)<br>
           drwxr-xr-x  makes/       (12 construct dossiers: week01.md - week13.md)<br>
           drwxr-xr-x  pages/       (about.md, how-i-use-ai.md, accessibility.md, sustainability.md, markdown-guide.md)<br>
           drwxr-xr-x  ai-log/      (log.md, template-ai-log.md)<br>
@@ -824,7 +824,7 @@
       case 'stats':
         response.innerHTML = `
           <strong>TELEMETRY STATS:</strong><br>
-          - Reflections Manifest: 13 / 13 Indexed<br>
+          - Reflections Manifest: 14 / 14 Indexed<br>
           - Constructs Manifest: 12 / 12 Indexed<br>
           - Databank Modules: 6 / 6 Online<br>
           - Link Health: OPTIMAL [100%]<br>
@@ -910,7 +910,7 @@
         } else if (arg.includes('about')) {
           response.innerHTML = window.DH_DATA.pages[0].fallback.replace(/\n/g, '<br>');
         } else {
-          response.innerHTML = `<span class="term-warn">Syntax: cat reflection &lt;1-13&gt; OR cat about</span>`;
+          response.innerHTML = `<span class="term-warn">Syntax: cat reflection &lt;1-14&gt; OR cat about</span>`;
         }
         break;
 

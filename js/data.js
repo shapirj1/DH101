@@ -21,7 +21,7 @@ window.DH_DATA = {
     intro: [
       "Artificial intelligence is often presented as technology that works independently, but many people are involved in making it function. Across this semester, every make I built showed me the same thing: AI can recognize patterns, but it can't explain why they matter. AI can study how we behave and communicate, but it can never understand why we behave in certain ways or what it means to us. A human still has to provide the meaning.",
       "That is my argument about being human in the age of AI: being human means making the choices a machine can't, deciding what to keep, what to change, what it means, and who gets credit. In my selfie, comic, GIF, and Tracery generator, AI or other sources produced material, but my choices about selection, timing, and revision made the final work my own. In my map, network, infographic, and water-use chart, I traced AI back to the people and places it hides: the workers who label data and review content, and the towns whose water cools data centers. Companies receive much of the financial benefit, while the people who make the technology possible often remain invisible.",
-      "This site collects my twelve makes and thirteen reflections. Together they argue that machines amplify and organize human work rather than replacing it, and that the real risk is not AI thinking for us, but us forgetting the humans behind it, including ourselves."
+      "This site collects my twelve makes and fourteen reflections. Together they argue that machines amplify and organize human work rather than replacing it, and that the real risk is not AI thinking for us, but us forgetting the humans behind it, including ourselves."
     ]
   },
 
