@@ -185,6 +185,15 @@ window.DH_DATA = {
       file: "reflections/week13.md",
       status: "ready",
       summary: "Speculative horizons, cyberpunk visions, and digital agency."
+    },
+    {
+      week: 14,
+      id: "week14",
+      title: "Week 14: Final Reflection",
+      prompt: "What does it mean to be human in the age of AI?",
+      file: "reflections/week14.md",
+      status: "ready",
+      summary: "My final argument about being human in the age of AI."
     }
   ],
 
