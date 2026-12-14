@@ -4,7 +4,7 @@
 
 **The Perfect Candidate:** a Twine game where you interview for a tech job with an AI interviewer named ALEX. Across six questions about honesty, privacy, trust, credit, algorithmic bias, and replacing workers, your choices decide which of three endings you get. Click **Begin the interview** to play.
 
-<iframe src="makes/week10-game.html" width="100%" height="600" frameborder="0"></iframe>
+<iframe title="The Perfect Candidate, an interactive Twine game" src="makes/week10-game.html" width="100%" height="600" frameborder="0"></iframe>
 
 [Play the game full screen](makes/week10-game.html)
 

@@ -231,7 +231,7 @@
   // Content Loader (with fallback for local file:// access)
   async function loadMarkdownContent(filePath, fallbackContent) {
     try {
-      const res = await fetch(filePath);
+      const res = await fetch(filePath, { cache: 'no-cache' });
       if (res.ok) {
         const text = await res.text();
         if (text && text.trim().length > 0) {
@@ -278,10 +278,8 @@
             </p>
           </div>
 
-          <p style="color:var(--text-main); font-size:0.95rem; line-height:1.7;">
-            Welcome to the terminal interface for <strong>${data.course.title}</strong> at ${data.course.institution}. 
-            This portal hosts laboratory build documentation, critical algorithmic examinations, and speculative computational artifacts.
-          </p>
+          <h1 class="home-intro-title" style="font-family:var(--font-display); color:var(--text-bright); font-size:clamp(1.6rem,3.5vw,2.3rem); line-height:1.2; margin:0.25rem 0 0;">${data.course.introTitle}</h1>
+          ${(data.course.intro || []).map(p => `<p style="color:var(--text-main); font-size:1rem; line-height:1.75; margin:0;">${p}</p>`).join('')}
         </div>
 
         <div style="margin-top:1.5rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
@@ -311,7 +309,7 @@
         ` : `
           <div class="grid-cards">
             ${filteredReflections.map(r => `
-              <div class="week-card" onclick="location.hash='#/reflections/${r.id}'">
+              <a class="week-card" href="#/reflections/${r.id}">
                 <div class="week-header">
                   <span class="week-num">MODULE // ${String(r.week).padStart(2, '0')}</span>
                   <span class="week-badge badge-ready">LOGGED</span>
@@ -322,7 +320,7 @@
                   <span>INQUIRY ACCESS</span>
                   <span class="action-link">VIEW PROMPT →</span>
                 </div>
-              </div>
+              </a>
             `).join('')}
           </div>
         `}
@@ -502,9 +500,9 @@
       viewport.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
           <div>
-            <h2 style="font-family:var(--font-display); font-size:1.6rem; color:var(--text-bright); text-shadow:0 0 10px var(--neon-magenta-glow);">
+            <h1 style="font-family:var(--font-display); font-size:1.6rem; color:var(--text-bright); text-shadow:0 0 10px var(--neon-magenta-glow);">
               // LABORATORY CONSTRUCTS & MAKES
-            </h2>
+            </h1>
             <p style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted);">
               Physical and digital computational artifacts constructed across the semester.
             </p>
@@ -524,10 +522,10 @@
         ` : `
           <div class="grid-cards">
             ${filteredMakes.map(m => `
-              <div class="week-card" onclick="location.hash='#/makes/${m.id}'">
+              <a class="week-card" href="#/makes/${m.id}">
                 <div class="week-header">
                   <span class="week-num">CONSTRUCT // ${String(m.week).padStart(2, '0')}</span>
-                  <span class="week-badge ${m.status === 'active' ? 'badge-ready' : ''}">${m.status.toUpperCase()}</span>
+                  <span class="week-badge ${(m.status === 'active' || m.status === 'complete') ? 'badge-ready' : ''}">${m.status.toUpperCase()}</span>
                 </div>
                 <div class="week-title">${m.title}</div>
                 <div class="week-desc"><strong>Core Focus:</strong> ${m.focus}</div>
@@ -535,7 +533,7 @@
                   <span>ARTIFACT DOSSIER</span>
                   <span class="action-link" style="color:var(--neon-magenta)">INSPECT →</span>
                 </div>
-              </div>
+              </a>
             `).join('')}
           </div>
         `}

@@ -6,11 +6,11 @@ I used Voyant Tools to "distant read" Edgar Allan Poe's "The Raven."
 
 ***Word cloud**
 
-<iframe src="https://voyant-tools.org/tool/Cirrus/?corpus=3d959e233689d3706260df5d8bd3d18f" width="100%" height="450" frameborder="0"></iframe>
+<iframe title="Interactive Voyant word cloud of The Raven" src="https://voyant-tools.org/tool/Cirrus/?corpus=3d959e233689d3706260df5d8bd3d18f" width="100%" height="450" frameborder="0"></iframe>
 
 **Word trends across the poem**
 
-<iframe src="https://voyant-tools.org/tool/Trends/?corpus=3d959e233689d3706260df5d8bd3d18f&query=raven&query=nevermore&query=door&query=chamber&query=bird" width="100%" height="450" frameborder="0"></iframe>
+<iframe title="Interactive Voyant chart of how often raven, nevermore, door, chamber, and bird appear across The Raven" src="https://voyant-tools.org/tool/Trends/?corpus=3d959e233689d3706260df5d8bd3d18f&query=raven&query=nevermore&query=door&query=chamber&query=bird" width="100%" height="450" frameborder="0"></iframe>
 
 [Explore the full Voyant analysis](https://voyant-tools.org/?corpus=3d959e233689d3706260df5d8bd3d18f)
 

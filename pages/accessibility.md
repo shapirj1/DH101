@@ -1,36 +1,65 @@
-# Accessibility Statement
+# Accessibility
 
-Universal access and inclusive design are fundamental requirements for digital humanities projects. While this cyberdeck embraces an immersive, retro-futuristic Cyberpunk aesthetic, aesthetic choices must never compromise usability or exclude users with diverse physical, cognitive, or sensory capabilities.
-
----
-
-## 1. High-Contrast Typography & Visual Hierarchy
-
-- **Color Contrast:** The primary neon accents (`#00f0ff` Cyan, `#fcee0a` Yellow, and `#ffffff` Bright White) are paired against deep obsidian backgrounds (`#06070a` and `#0d101a`), meeting WCAG AA standards for contrast ratios on textual content.
-- **Font Legibility:** Text is rendered using clear monospaced and modern sans-serif fonts (`Share Tech Mono`, `Chakra Petch`) with scalable rem units to allow browser zooming up to 200% without breaking layouts.
-- **Visual Structure:** All pages adhere to a strict heading hierarchy (`H1` to `H3`) without skipped levels, facilitating quick scanning and screen-reader indexing.
+This page documents the specific accessibility problems I found on my site and what I changed to fix them. My site started as an AI-generated cyberpunk template, and an earlier version of this page claimed features the site did not actually have. So instead of a general statement, this page lists what I tested, what failed, and what I fixed.
 
 ---
 
-## 2. Sensory Controls & Motion Sensitivity
+## How I Tested
 
-To protect individuals susceptible to motion sickness, visual fatigue, or vestibular disorders, the cyberdeck includes explicit user controls:
-
-- **CRT Scanline & Phosphor Overlay Toggle:** Users can instantly enable or disable the CRT scanline raster effect via the `CRT: ON / OFF` button in the top telemetry bar. Preferences are saved locally across visits.
-- **Reduced Motion Support:** CSS animations respect the user's operating system preferences (`@media (prefers-reduced-motion: reduce)`), automatically dampening or eliminating glitch animations.
-- **Muted Audio by Default:** All Web Audio UI blips and synthetics are muted by default. Sound can only be triggered after deliberate activation via the `SFX: ON / OFF` button.
+- **axe accessibility checker** (the same engine behind axe DevTools and Lighthouse), run on the homepage, a reflection, and several make pages.
+- **Color contrast measurements** of every text color in my theme against its background, using the WCAG AA minimum of 4.5:1 for normal text.
+- **Keyboard-only navigation**: using Tab, Shift+Tab, and Enter without a mouse.
 
 ---
 
-## 3. Keyboard Navigation & Assistive Technology
+## What I Changed and Why
 
-- **Full Keyboard Operability:** Every interactive component—including navigation tabs, week selectors, and buttons—is accessible via standard keyboard navigation (`Tab`, `Shift+Tab`, `Enter`, `Space`).
-- **Terminal Hotkey:** The cyber console can be opened from anywhere on the site by pressing the backtick key (<kbd>`</kbd>). Focus automatically shifts to the input field, and users can exit by navigating back or switching views.
-- **Semantic HTML5:** Built using semantic elements (`<header>`, `<nav>`, `<main>`, `<footer>`, `<section>`) rather than arbitrary division tags, enabling screen readers to parse layout regions accurately.
-- **Descriptive Media Alt Text:** All images embedded within weekly makes and reflections require descriptive alternative text explaining the visual artifact for those using assistive screen readers.
+### 1. Switched from the cyberpunk theme to a Boston theme
+
+The original theme used neon text, glitch animations, scanlines, and digital rain on a black background. It looked dramatic, but the effects made long reflections tiring to read and the flickering motion could be a problem for visitors with motion sensitivity. I switched to a cream, harbor-green, and brick-red Boston theme with a serif display font and turned the glitch, scanline, and rain effects off.
+
+### 2. Fixed low-contrast text
+
+When I first switched themes, several parts of the page had dark green text on gray boxes and labels that were almost invisible. I fixed those, then measured every color in the theme:
+
+| Text | Contrast before | Contrast after |
+|---|---|---|
+| Body text on cream | 12.0:1 | 12.0:1 (passes) |
+| Green links and headings | 7.3:1 | 7.3:1 (passes) |
+| White text on the green top bar | 7.9:1 | 7.9:1 (passes) |
+| Small gray "dim" text | 2.9:1 (fails) | 5.5:1 (passes) |
+| Gold labels | 3.0:1 (fails) | 5.0:1 (passes) |
+
+### 3. Added descriptive alt text to every image
+
+Every image on my make pages has alt text that describes what it shows, not just a file name. For example, my Week 4 comic's alt text describes all six panels, and my Week 11 infographic's alt text summarizes its main point about hidden data labor.
+
+### 4. Added titles to every embedded tool
+
+My makes embed eight interactive pieces: two Voyant tools, Google My Maps, Kumu, my Tracery generator, my Twine game, my water-use chart, and my newspaper article. The accessibility checker flagged that these frames had no names, so a screen reader would only announce "frame." I gave each one a descriptive title, like "Interactive Kumu network map of the AI supply chain."
+
+### 5. Made the week cards work with a keyboard
+
+The reflection and make cards on the main pages only worked with a mouse click. With a keyboard, you could not reach them at all. I changed them into real links so they can be reached with Tab and opened with Enter.
+
+### 6. Added visible focus outlines
+
+Keyboard users need to see where they are on the page. Every link, button, and text box now shows a gold outline when it is selected with the keyboard.
+
+### 7. Respected "reduce motion" settings
+
+The old version of this page said the site respected the "reduce motion" setting, but that code did not exist. I added it: if a visitor has turned on Reduce Motion on their computer, the site turns off animations and transitions.
+
+### 8. Fixed page structure for screen readers
+
+The checker found two "banner" regions and no main heading on the homepage, which makes the page harder to navigate with a screen reader. I gave the top status bar its own label, labeled the main navigation, and added a main heading (H1) to the homepage so every page follows an H1 → H2 → H3 order.
 
 ---
 
-## Continuous Improvement
+## What Still Needs Work
 
-If you encounter any accessibility barriers while browsing this site, please let me know or submit an issue on the [GitHub repository](https://github.com/shapirj1/DH101).
+- **Embedded tools are not fully in my control.** Voyant, Kumu, and Google My Maps have their own accessibility, and some of their controls are hard to use without a mouse. I link to each one full screen as a backup.
+- **The GIF in Week 5 plays automatically.** It is short, but it cannot be paused.
+- **The terminal page** is a novelty feature and is not designed for screen readers.
+
+If something on this site is hard for you to use, please let me know through the [GitHub repository](https://github.com/shapirj1/DH101).

@@ -108,14 +108,14 @@ body.theme-boston {
   --neon-magenta: #a33a2b;
   --neon-magenta-glow: rgba(163, 58, 43, 0.20);
   --neon-magenta-dim: rgba(163, 58, 43, 0.10);
-  --cyber-yellow: #b18a3d;
+  --cyber-yellow: #86651f; /* darkened from #b18a3d (3.0:1) so gold text passes WCAG AA */
   --cyber-yellow-glow: rgba(177, 138, 61, 0.20);
   --cyber-yellow-dim: rgba(177, 138, 61, 0.10);
   --matrix-green: #245b4a;
   --text-main: #26352f;
   --text-bright: #17251f;
   --text-muted: #667268;
-  --text-dim: #8e958f;
+  --text-dim: #5f665f; /* darkened from #8e958f (2.9:1) to pass WCAG AA */
   --border-color: rgba(36, 91, 74, 0.30);
   --border-accent: #245b4a;
   --font-mono: 'Courier New', ui-monospace, monospace;
@@ -1337,3 +1337,38 @@ body.matrix-active #matrix-canvas {
   }
 }
 
+
+
+/* ===== Accessibility additions (Dec 2026) ===== */
+/* Week cards are now real links: keep them looking like cards */
+a.week-card { display: block; color: inherit; text-decoration: none; }
+
+/* Visible keyboard focus on every link, button, and input */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--cyber-yellow);
+  outline-offset: 3px;
+}
+
+/* Respect the visitor's "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scanline-overlay, #matrix-canvas, .glitch::before, .glitch::after { display: none !important; }
+}
+
+/* Boston theme: readable search bar (was dark text on a dark background) */
+body.theme-boston .hud-search-box {
+  background: #fffdf7;
+  border: 2px solid var(--neon-cyan);
+}
+body.theme-boston .hud-search-icon { color: var(--neon-cyan); }
+body.theme-boston .hud-search-input { color: var(--text-bright); }
+body.theme-boston .hud-search-input::placeholder { color: #5f665f; opacity: 1; }

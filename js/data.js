@@ -11,7 +11,18 @@ window.DH_DATA = {
     institution: "Denison University",
     term: "Spring 2026",
     systemVersion: "v2.6.0-CYBER",
-    mission: "Hello, DH — this site will document my critical making this semester."
+    mission: "Hello, DH — this site will document my critical making this semester.",
+
+    // ===== HOMEPAGE INTRODUCTION =====
+    // introTitle: your thesis as a title (one line).
+    // intro: your introduction, one paragraph per "quotes", separated by commas.
+    // Write these yourself — this is where your central argument goes.
+    introTitle: "AI Is Built on Human Choices",
+    intro: [
+      "Artificial intelligence is often presented as technology that works independently, but many people are involved in making it function. Across this semester, every make I built showed me the same thing: AI can recognize patterns, but it can't explain why they matter. AI can study how we behave and communicate, but it can never understand why we behave in certain ways or what it means to us. A human still has to provide the meaning.",
+      "That is my argument about being human in the age of AI: being human means making the choices a machine can't, deciding what to keep, what to change, what it means, and who gets credit. In my selfie, comic, GIF, and Tracery generator, AI or other sources produced material, but my choices about selection, timing, and revision made the final work my own. In my map, network, infographic, and water-use chart, I traced AI back to the people and places it hides: the workers who label data and review content, and the towns whose water cools data centers. Companies receive much of the financial benefit, while the people who make the technology possible often remain invisible.",
+      "This site collects my twelve makes and thirteen reflections. Together they argue that machines amplify and organize human work rather than replacing it, and that the real risk is not AI thinking for us, but us forgetting the humans behind it, including ourselves."
+    ]
   },
 
   pages: [
@@ -192,7 +203,7 @@ window.DH_DATA = {
       title: "Week 1 – Reverse Engineering",
       file: "makes/week01.md",
       focus: "Deconstruction & Artifact Analysis",
-      status: "active"
+      status: "complete"
     },
     {
       week: 3,
@@ -200,7 +211,7 @@ window.DH_DATA = {
       title: "Week 3 – Selfie & Identity",
       file: "makes/week03.md",
       focus: "Synthetic Portraits & Algorithmic Self",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 4,
@@ -208,7 +219,7 @@ window.DH_DATA = {
       title: "Week 4 – Comic & Storytelling",
       file: "makes/week04.md",
       focus: "Sequential Art & Hybrid Narrative",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 5,
@@ -216,7 +227,7 @@ window.DH_DATA = {
       title: "Week 5 – GIF & Remix Culture",
       file: "makes/week05.md",
       focus: "Looping Media & Meme Forensics",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 6,
@@ -224,7 +235,7 @@ window.DH_DATA = {
       title: "Week 6 – Text & Distant Reading",
       file: "makes/week06.md",
       focus: "Corpus Mining & Sentiment Analysis",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 7,
@@ -232,7 +243,7 @@ window.DH_DATA = {
       title: "Week 7 – Mapping AI Worlds",
       file: "makes/week07.md",
       focus: "Geospatial Data & Extraction Maps",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 8,
@@ -240,7 +251,7 @@ window.DH_DATA = {
       title: "Week 8 – Networks of Knowledge & Power",
       file: "makes/week08.md",
       focus: "Graph Theory & Visualizing Ties",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 9,
@@ -248,7 +259,7 @@ window.DH_DATA = {
       title: "Week 9 – Bots & Generators",
       file: "makes/week09.md",
       focus: "Grammars, Markov Chains & Agents",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 10,
@@ -256,7 +267,7 @@ window.DH_DATA = {
       title: "Week 10 – Games & Play",
       focus: "Interactive Mechanics & Rule Systems",
       file: "makes/week10.md",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 11,
@@ -264,7 +275,7 @@ window.DH_DATA = {
       title: "Week 11 – AI & Labor",
       file: "makes/week11.md",
       focus: "Worker Interfaces & Mechanical Turk Probes",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 12,
@@ -272,7 +283,7 @@ window.DH_DATA = {
       title: "Week 12 – AI & Ecology",
       file: "makes/week12.md",
       focus: "Carbon Accounting & Bio-digital Media",
-      status: "scheduled"
+      status: "complete"
     },
     {
       week: 13,
@@ -280,7 +291,7 @@ window.DH_DATA = {
       title: "Week 13 – Futures of AI & Humanity",
       file: "makes/week13.md",
       focus: "Speculative Design & Cyber Prototyping",
-      status: "scheduled"
+      status: "complete"
     }
   ]
 };

@@ -2,7 +2,7 @@
 
 ## The Artifact
 
-![Six-panel comic about growing up in Boston: the skyline, Fenway nights, late-night walks, winter sledding, lobster rolls and chowder, and the skyline again at sunset — "Same city. Still home."](makes/week04-comic.png)
+![Six-panel comic about growing up in Boston: the skyline, Fenway nights, late-night walks, winter sledding, lobster rolls and chowder, and the skyline again at sunset — "Same city. Still home."](makes/week04-comic.jpg)
 
 ## Process Notes
 I made this by creating my own story line and text and then asking DALL·E to generate the graphics and comic strip for me. I used DALL·E again for image creation. I decided how I wanted it to look and made some edits based on the images it generated. The first images didn't look realistically like Boston so I asked to look more realistic and it did.

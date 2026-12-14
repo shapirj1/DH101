@@ -2,7 +2,7 @@
 
 ## The Artifact
 
-<iframe src="makes/week09-generator.html" width="100%" height="520" frameborder="0"></iframe>
+<iframe title="Sports commentary generator built with a Tracery grammar" src="makes/week09-generator.html" width="100%" height="520" frameborder="0"></iframe>
 
 [Open the generator full screen](makes/week09-generator.html)
 

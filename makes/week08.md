@@ -7,9 +7,7 @@
 [Open the map full screen](https://embed.kumu.io/fdd0a6ceea0b4f9a9e0662c5a004288d)
 
 ## Process Notes
-How did you make this?
-What tools did you use?
-What decisions did you make?
+
 
 ## Reflection
 

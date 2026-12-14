@@ -4,11 +4,11 @@
 
 **Original selfie**
 
-![Original selfie at a baseball field](makes/week03-original.png)
+![Original selfie at a baseball field](makes/week03-original.jpg)
 
 **AI-stylized version**
 
-![AI-stylized illustrated version of the selfie](makes/week03-stylized.png)
+![AI-stylized illustrated version of the selfie](makes/week03-stylized.jpg)
 
 ## Process Notes
 

@@ -2,7 +2,7 @@
 
 ## The Artifact
 
-<iframe src="https://www.google.com/maps/d/embed?mid=1hPtIcpPpwYQo6dpTpPOOkTGsUYk6svE&ehbc=2E312F" width="100%" height="500" frameborder="0"></iframe>
+<iframe title="Interactive Google My Maps map of AI infrastructure: headquarters, data centers, mineral sites, and data-labeling locations" src="https://www.google.com/maps/d/embed?mid=1hPtIcpPpwYQo6dpTpPOOkTGsUYk6svE&ehbc=2E312F" width="100%" height="500" frameborder="0"></iframe>
 
 [Open the map in Google My Maps](https://www.google.com/maps/d/viewer?mid=1hPtIcpPpwYQo6dpTpPOOkTGsUYk6svE)
 

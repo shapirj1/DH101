@@ -4,7 +4,7 @@
 
 **"Companies Once Encouraged Employees to Use AI. Now, One Is Paying Them Not To.":** a speculative front-page story from *The Denison Ledger*, dated 2050, about a tech company that pays employees to work without AI.
 
-<iframe src="makes/week13-article.html" width="100%" height="700" frameborder="0"></iframe>
+<iframe title="Speculative newspaper article from The Denison Ledger, 2050" src="makes/week13-article.html" width="100%" height="700" frameborder="0"></iframe>
 
 [Read the article full screen](makes/week13-article.html)
 

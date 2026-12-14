@@ -23,7 +23,7 @@
   <div id="cyber-toast-container" class="cyber-toast-container"></div>
 
   <!-- HUD Telemetry Status Bar -->
-  <header class="hud-telemetry-bar">
+  <div class="hud-telemetry-bar" role="region" aria-label="Site status and settings">
     <div class="hud-telemetry-left">
       <div class="telemetry-node">
         <span class="status-dot"></span>
@@ -54,7 +54,7 @@
         CONSOLE [~]
       </a>
     </div>
-  </header>
+  </div>
 
   <!-- Main Boston Shell Container -->
   <div class="cyber-container">
@@ -87,7 +87,7 @@
     </header>
 
     <!-- Navigation HUD Tabs -->
-    <nav class="hud-nav-wrapper">
+    <nav class="hud-nav-wrapper" aria-label="Main navigation">
       <div class="hud-nav">
         <a href="#/home" class="nav-tab active" data-route="home">
           <span class="tab-idx">[01]</span>
@@ -114,7 +114,7 @@
       <!-- HUD Search & Filter Bar -->
       <div class="hud-search-box">
         <span class="hud-search-icon">🔍 SEARCH //</span>
-        <input type="text" id="hud-global-search" class="hud-search-input" placeholder="Query reflections, constructs, prompts, or datanodes (e.g. 'making', 'labor', 'identity')..." autocomplete="off">
+        <input type="text" id="hud-global-search" class="hud-search-input" aria-label="Search reflections and makes" placeholder="Query reflections, constructs, prompts, or datanodes (e.g. 'making', 'labor', 'identity')..." autocomplete="off">
         <button id="btn-clear-search" class="telemetry-btn" style="display:none; padding:0.15rem 0.5rem; font-size:0.7rem;">CLEAR</button>
       </div>
     </nav>
