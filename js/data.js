@@ -184,7 +184,7 @@ window.DH_DATA = {
       prompt: "Do we imagine AI futures as utopian, dystopian, or something in between? What do those visions reveal about us?",
       file: "reflections/week13.md",
       status: "ready",
-      summary: "Speculative horizons, cyberpunk visions, and digital agency."
+      summary: "Speculative horizons, utopian and dystopian visions, and digital agency."
     },
     {
       week: 14,
